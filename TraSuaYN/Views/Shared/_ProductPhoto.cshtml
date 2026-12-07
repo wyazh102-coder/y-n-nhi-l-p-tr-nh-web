@@ -1,0 +1,6 @@
+@model string
+@{
+    var styles = new[] { "amber", "jade", "slate", "rose", "gold", "cream", "cocoa", "plum" };
+    var style = Array.IndexOf(styles, Model) >= 0 ? Model : "amber";
+}
+<div class="product-photo tea-photo tea-@style" aria-hidden="true"></div>

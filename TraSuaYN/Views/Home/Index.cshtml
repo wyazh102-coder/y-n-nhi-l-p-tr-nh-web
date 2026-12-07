@@ -1,0 +1,18 @@
+@model TraSuaYN.Models.MenuViewModel
+@{ ViewBag.Title = "Trang chủ"; }
+<section class="container shop-categories" aria-labelledby="category-heading">
+ <div class="home-heading"><h1 id="category-heading">Chọn theo vị</h1><p>Trà sữa, trà trái cây và những món pha riêng của Tầng Trà.</p></div>
+ <nav class="category-links" aria-label="Chọn nhóm đồ uống">
+ @foreach(var category in Model.Categories) {
+   var fruit = category.Name.Contains("trái cây");
+   var milk = category.Name == "Trà sữa";
+   var name = fruit ? "Trà trái cây" : milk ? "Trà sữa" : "Món đặc biệt";
+   var detail = fruit ? "Vải hồng, tắc, mận" : milk ? "Vị trà rõ, sữa vừa" : "Matcha dừa, cacao cam";
+   <a href="@Url.Action("Index","Products", new { categoryId=category.Id })"><span><strong>@name</strong><small>@detail</small></span><b aria-hidden="true">↗</b></a>
+ }
+ </nav>
+</section>
+<section class="container shop-feature" aria-labelledby="featured-heading">
+ <div class="section-heading"><h2 id="featured-heading">Món gợi ý</h2><a class="underlined-link" href="@Url.Action("Index","Products")">Xem đủ 8 món</a></div>
+ <div class="product-grid home-selection">@foreach(var product in Model.Products){@Html.Partial("_ProductCard",product)}</div>
+</section>

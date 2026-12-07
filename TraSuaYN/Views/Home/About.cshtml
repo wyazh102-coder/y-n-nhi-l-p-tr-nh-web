@@ -1,0 +1,14 @@
+@{ ViewBag.Title = "Giới thiệu"; }
+<section class="container about-page">
+ <div class="about-heading"><p class="about-label">VỀ TẦNG TRÀ</p><h1>Ba lớp, một ly trà</h1><p>Tầng Trà lấy tên từ một ly hồng trà kem muối: trà đậm ở dưới, sữa ở giữa, một lớp kem mằn mặn ở trên. Mỗi lớp có vị riêng, nhưng uống cùng nhau mới trọn vị.</p></div>
+ <div class="about-grid">
+  <figure class="about-photo">@Html.Partial("_ProductPhoto","jade")<figcaption>Matcha dừa non, một món trong thực đơn Tầng Trà.</figcaption></figure>
+  <div class="about-copy">
+   <h2>Chọn theo khẩu vị</h2>
+   <p>Nếu thích vị béo, thử trà sữa gạo rang. Muốn thanh nhẹ hơn thì có ô long vải hồng hoặc trà tắc mật ong. Còn nếu muốn đổi vị, thử matcha dừa non.</p>
+   <h2>Đặt món trên web</h2>
+   <p>Chọn món, chỉnh số lượng trong giỏ, rồi đăng nhập để đặt thử và xem hóa đơn. Đây là website thực hành: thanh toán mô phỏng, không thu tiền thật và không giao hàng.</p>
+   <a class="button" href="@Url.Action("Index","Products")">Mở thực đơn</a>
+  </div>
+ </div>
+</section>

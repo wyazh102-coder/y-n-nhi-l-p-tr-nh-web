@@ -1,0 +1,27 @@
+@model TraSuaYN.Models.Product
+@{
+    var details = Url.Action("Details","Products",new {id=Model.Id});
+    var flavor = "";
+    var notes = "";
+    switch (Model.Color)
+    {
+        case "amber": flavor="Đậm trà · Mặn nhẹ"; notes="Hồng trà đậm, sữa dịu và một lớp kem muối mằn mặn."; break;
+        case "jade": flavor="Hơi chát · Béo dịu"; notes="Matcha hơi chát gặp sữa dừa, thêm thạch dừa non mềm."; break;
+        case "slate": flavor="Thơm rang · Bùi"; notes="Mè đen rang thơm bùi quyện vào nền trà đen sữa."; break;
+        case "rose": flavor="Thơm hoa · Thanh"; notes="Ô long nhẹ, vải mọng và thoảng hương hoa hồng."; break;
+        case "gold": flavor="Chua sáng · Ngọt dịu"; notes="Tắc tươi chua rõ vị, mật ong làm dịu nền trà xanh."; break;
+        case "cream": flavor="Thơm gạo · Béo nhẹ"; notes="Trà gạo rang thơm mùi cốm, vị sữa nhẹ ở cuối."; break;
+        case "cocoa": flavor="Đắng nhẹ · Thơm cam"; notes="Cacao đậm, sữa lạnh và chút the thơm của vỏ cam."; break;
+        case "plum": flavor="Chua thanh · Vị mận"; notes="Mận đỏ và hoa bụp giấm, vị chua thanh rõ hơn vị ngọt."; break;
+        default: notes=Model.Description; break;
+    }
+}
+<article class="product-card" aria-label="@Model.Name">
+    <a class="product-art-link" href="@details" aria-label="Ảnh món @Model.Name" tabindex="-1" aria-hidden="true">@Html.Partial("_ProductPhoto",Model.Color)</a>
+    <div class="product-info">
+        <div class="product-name-price"><h3><a href="@details">@Model.Name</a></h3><span class="price">@Model.Price.ToString("N0") đ</span></div>
+        @if (flavor.Length > 0) { <p class="taste-note">@flavor</p> }
+        <p class="product-summary">@notes</p>
+        <a class="dish-link" href="@details" aria-label="Xem món @Model.Name">Xem món <span aria-hidden="true">↗</span></a>
+    </div>
+</article>
