@@ -1,0 +1,36 @@
+@model TraSuaYN.Models.RegisterViewModel
+@{ ViewBag.Title = "Đăng ký tài khoản"; }
+<section class="container login-section">
+    <div class="login-story">
+        <span class="eyebrow">GÓC THÀNH VIÊN</span>
+        <h1>Ly trà yêu thích.<br /><em>Lần sau ghé lại.</em></h1>
+        <div class="login-art">@Html.Partial("_ProductPhoto", "amber")</div>
+        <p>Tạo tài khoản để đặt món và xem lại các đơn của bạn.</p>
+    </div>
+    <div class="login-panel">
+        <p class="eyebrow">THÀNH VIÊN TẦNG TRÀ</p>
+        <h2>Đăng ký tài khoản</h2>
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "login-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(x => x.ReturnUrl)
+            @Html.ValidationSummary(true, "", new { @class = "validation-summary", role = "alert" })
+            <label for="Name">Họ và tên</label>
+            @Html.TextBoxFor(x => x.Name, new { autocomplete = "name", maxlength = "100", required = "required" })
+            @Html.ValidationMessageFor(x => x.Name)
+            <label for="Email">Email</label>
+            @Html.TextBoxFor(x => x.Email, new { type = "email", autocomplete = "email", maxlength = "150", required = "required" })
+            @Html.ValidationMessageFor(x => x.Email)
+            <label for="Password">Mật khẩu</label>
+            @Html.PasswordFor(x => x.Password, new { autocomplete = "new-password", minlength = "12", maxlength = "200", required = "required", aria_describedby = "password-hint" })
+            <small id="password-hint">Ít nhất 12 ký tự.</small>
+            @Html.ValidationMessageFor(x => x.Password)
+            <label for="ConfirmPassword">Nhập lại mật khẩu</label>
+            @Html.PasswordFor(x => x.ConfirmPassword, new { autocomplete = "new-password", maxlength = "200", required = "required" })
+            @Html.ValidationMessageFor(x => x.ConfirmPassword)
+            <button class="button full-width" type="submit">Tạo tài khoản <span>↗</span></button>
+        }
+        <p>Đã có tài khoản? <a class="underlined-link" href="@Url.Action("Login", "Account", new { returnUrl = Model.ReturnUrl })">Đăng nhập</a></p>
+    </div>
+</section>
+
