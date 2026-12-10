@@ -1,6 +1,13 @@
 # Tầng Trà (project YN)
 Website thực hành bán trà sữa, không thu tiền thật.
 
+## Chạy nhanh trên máy chấm
+
+1. Giải nén source. Trong SSMS, kết nối `localhost\SQLEXPRESS` bằng Windows Authentication rồi mở và chạy toàn bộ [`database/2311556923.sql`](database/2311556923.sql). Khi thành công, kết quả hiển thị cơ sở dữ liệu `2311556923`, 3 danh mục và 8 món.
+2. Nếu SSMS dùng tên instance khác, mở [`TraSuaYN/Web.config`](TraSuaYN/Web.config) và đổi `Data Source` trong chuỗi kết nối `TeaContext` thành tên máy chủ vừa kết nối thành công. Giữ `Initial Catalog=2311556923`.
+3. Mở [`TraSuaYN.sln`](TraSuaYN.sln) bằng Visual Studio có ASP.NET and web development và .NET Framework 4.8 Targeting Pack. Khôi phục NuGet, chọn **IIS Express**, rồi nhấn **Ctrl+F5**.
+4. Mở **Thực đơn** để kiểm dữ liệu. Dùng tài khoản thử cục bộ bên dưới để thử Giỏ hàng → Thanh toán mô phỏng → Hóa đơn.
+
 - ASP.NET MVC 5, .NET Framework 4.8, EF6, LINQ, ADO.NET, SQL Server.
 - Mở `TraSuaYN.sln` bằng Visual Studio với workload ASP.NET and web development và targeting pack .NET Framework 4.8. Khôi phục NuGet, chạy IIS Express.
 - **Dựng DB để chấm bài:** trong SSMS, kết nối `localhost\SQLEXPRESS` với Windows Authentication, mở và chạy toàn bộ `database/2311556923.sql` (UTF-8). Hoặc chạy từ thư mục mã nguồn: `sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -f 65001 -i "database\2311556923.sql"`.
