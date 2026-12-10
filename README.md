@@ -1,7 +1,7 @@
 # Tầng Trà (project YN)
 Website thực hành bán trà sữa, không thu tiền thật.
 
-## Chạy nhanh trên máy chấm
+## hướng dẫn
 
 1. Giải nén source. Trong SSMS, kết nối `localhost\SQLEXPRESS` bằng Windows Authentication rồi mở và chạy toàn bộ [`database/2311556923.sql`](database/2311556923.sql). Khi thành công, kết quả hiển thị cơ sở dữ liệu `2311556923`, 3 danh mục và 8 món.
 2. Nếu SSMS dùng tên instance khác, mở [`TraSuaYN/Web.config`](TraSuaYN/Web.config) và đổi `Data Source` trong chuỗi kết nối `TeaContext` thành tên máy chủ vừa kết nối thành công. Giữ `Initial Catalog=2311556923`.
