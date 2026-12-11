@@ -1,21 +1,20 @@
-# Tầng Trà (project YN)
-Website thực hành bán trà sữa, không thu tiền thật.
+# Tầng Trà
 
-## hướng dẫn
+Website thực hành bán trà sữa và thanh toán mô phỏng. Project dùng ASP.NET MVC 5, .NET Framework 4.8, EF6, LINQ, ADO.NET và SQL Server.
 
-1. Giải nén source. Trong SSMS, kết nối `localhost\SQLEXPRESS` bằng Windows Authentication rồi mở và chạy toàn bộ [`database/2311556923.sql`](database/2311556923.sql). Khi thành công, kết quả hiển thị cơ sở dữ liệu `2311556923`, 3 danh mục và 8 món.
-2. Nếu SSMS dùng tên instance khác, mở [`TraSuaYN/Web.config`](TraSuaYN/Web.config) và đổi `Data Source` trong chuỗi kết nối `TeaContext` thành tên máy chủ vừa kết nối thành công. Giữ `Initial Catalog=2311556923`.
-3. Mở [`TraSuaYN.sln`](TraSuaYN.sln) bằng Visual Studio có ASP.NET and web development và .NET Framework 4.8 Targeting Pack. Khôi phục NuGet, chọn **IIS Express**, rồi nhấn **Ctrl+F5**.
-4. Mở **Thực đơn** để kiểm dữ liệu. Dùng tài khoản thử cục bộ bên dưới để thử Giỏ hàng → Thanh toán mô phỏng → Hóa đơn.
+## Chạy trên máy chấm
 
-- ASP.NET MVC 5, .NET Framework 4.8, EF6, LINQ, ADO.NET, SQL Server.
-- Mở `TraSuaYN.sln` bằng Visual Studio với workload ASP.NET and web development và targeting pack .NET Framework 4.8. Khôi phục NuGet, chạy IIS Express.
-- **Dựng DB để chấm bài:** trong SSMS, kết nối `localhost\SQLEXPRESS` với Windows Authentication, mở và chạy toàn bộ `database/2311556923.sql` (UTF-8). Hoặc chạy từ thư mục mã nguồn: `sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -f 65001 -i "database\2311556923.sql"`.
-- Script tạo DB `2311556923`, 5 bảng, các chỉ mục/ràng buộc, 3 nhóm, 8 món và một tài khoản thử. Chạy lại không xóa hoặc đặt lại dữ liệu. Mặc định `Web.config` trỏ vào DB này và bật `DatabaseProvisionedBySql`, nên phải chạy SQL trước khi mở web.
-- Thiết lập này chỉ dành cho bản nộp cục bộ. Không chạy script và không chép `Web.config` này lên hosting khoa.
-- Tài khoản localhost: `demo@yntea.test` / `YN-Demo!2026`. Chỉ dùng dữ liệu giả. Trước khi lên hosting phải bỏ tài khoản công khai hoặc cô lập dữ liệu thử.
-- Từ thư mục source: `dotnet restore TraSuaYN.sln`, `dotnet build TraSuaYN.sln --no-restore`, `powershell -File scripts/Start-Local.ps1`. Cổng mặc định: 5268.
-- Kiểm tra: `python -X utf8 tests/integration.py http://localhost:5268`. Test tạo đơn mô phỏng; chỉ chạy trên máy cục bộ với dữ liệu thử.
+1. Giải nén toàn bộ ZIP. Cài workload **ASP.NET and web development**, **IIS Express** và bộ phát triển **.NET Framework 4.8** cho Visual Studio. Máy cần có ít nhất một SQL Server cục bộ, chẳng hạn **SQL Server Express** hoặc **SQL Server Express LocalDB**.
+2. Mở `TraSuaYN.sln`, khôi phục NuGet nếu Visual Studio yêu cầu, rồi chọn **Debug → Start Without Debugging**. Trang mặc định là http://localhost:5268/.
+3. Khi chạy trong IIS Express, web tìm database `2311556923` trên `localhost\SQLEXPRESS`, `(localdb)\MSSQLLocalDB` và SQL Server mặc định tại `localhost`. Web ưu tiên database đã có. Nếu chưa có schema, web thử chạy script đi kèm bằng tài khoản Windows đang chạy Visual Studio. Lần đầu có thể mất thêm thời gian để khởi động SQL và nạp dữ liệu.
 
-## Ảnh đồ uống
-Tám hình ảnh trong menu là ảnh minh họa kiểu chụp món, được tạo riêng cho bài thực hành Tầng Trà. Không dùng ảnh từ quán khác. File WebP tự lưu trong project; không cần Internet để tải ảnh.
+## Dựng database bằng SSMS khi cần
+
+1. Kết nối đúng SQL Server cục bộ bằng **Windows Authentication**. Dùng tài khoản có quyền tạo database hoặc đề nghị người quản trị SQL chạy script.
+2. Mở và chạy toàn bộ `database/2311556923.sql` trong SSMS. Script tương thích SQL Server 2019, dựng 5 bảng, 3 nhóm và 8 món. Nếu database đã có đủ bảng thì script giữ dữ liệu hiện tại. Nếu database có schema dở dang hoặc bảng của ứng dụng khác, script báo lỗi để kiểm tra.
+3. Chạy lại web bằng tài khoản Windows có quyền đọc và ghi dữ liệu của database này. Với SQL Server có tên khác các instance mặc định ở trên, chỉnh `Data Source` trong kết nối `TeaContext` của `TraSuaYN/Web.config` và đặt `AutoConfigureLocalDatabase` thành `false`.
+4. Tài khoản mẫu trên localhost là `demo@yntea.test` với mật khẩu `YN-Demo!2026`. Đây là tài khoản dùng với dữ liệu thực hành.
+
+Dùng cấu hình kết nối và quy trình triển khai riêng của hosting khoa. Chế độ tự dựng database chỉ chạy dưới IIS Express. Script ở trên dùng cho máy cục bộ.
+
+Bộ kiểm thử trong `tests/integration.py` tạo đơn mô phỏng. Chỉ chạy trên database thử. Ảnh món WebP có sẵn trong project.

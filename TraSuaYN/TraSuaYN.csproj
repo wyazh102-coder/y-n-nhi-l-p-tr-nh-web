@@ -18,33 +18,88 @@
     <DebugSymbols Condition="'$(Configuration)' == 'Debug'">true</DebugSymbols>
     <DebugType>pdbonly</DebugType>
     <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Data" />
-    <Reference Include="System.ComponentModel.DataAnnotations" /><Reference Include="System.Configuration" />
-    <Reference Include="System.Web" /><Reference Include="System.Web.Extensions" /><Reference Include="System.Xml" />
-    <Reference Include="System.Net.Http" /><Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Microsoft.CSharp" />
     <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.AspNet.Razor" Version="3.3.0" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.AspNet.WebPages" Version="3.3.0" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.Web.Infrastructure" Version="2.0.0" GeneratePathProperty="true" />
     <PackageReference Include="EntityFramework" Version="6.5.1" GeneratePathProperty="true" />
-    <Reference Include="System.Web.Mvc"><HintPath>$(PkgMicrosoft_AspNet_Mvc)\lib\net45\System.Web.Mvc.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="System.Web.Razor"><HintPath>$(PkgMicrosoft_AspNet_Razor)\lib\net45\System.Web.Razor.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="System.Web.WebPages"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="System.Web.WebPages.Razor"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.Razor.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="System.Web.Helpers"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.Helpers.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="Microsoft.Web.Infrastructure"><HintPath>$(PkgMicrosoft_Web_Infrastructure)\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="EntityFramework"><HintPath>$(PkgEntityFramework)\lib\net45\EntityFramework.dll</HintPath><Private>True</Private></Reference>
-    <Reference Include="EntityFramework.SqlServer"><HintPath>$(PkgEntityFramework)\lib\net45\EntityFramework.SqlServer.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>$(PkgMicrosoft_AspNet_Mvc)\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor">
+      <HintPath>$(PkgMicrosoft_AspNet_Razor)\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages">
+      <HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor">
+      <HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>$(PkgMicrosoft_Web_Infrastructure)\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>$(PkgEntityFramework)\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>$(PkgEntityFramework)\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <EmbeddedResource Include="..\database\2311556923.sql" LogicalName="TraSuaYN.Database.Setup.sql" />
     <Content Include="**\*.cshtml;**\*.config;**\*.asax;Content\**\*;Scripts\**\*" Exclude="bin\**;obj\**" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup><VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion><VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath></PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')" />
-  <ProjectExtensions><VisualStudio><FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}"><WebProjectProperties><UseIIS>True</UseIIS><AutoAssignPort>False</AutoAssignPort><DevelopmentServerPort>5268</DevelopmentServerPort><IISUrl>http://localhost:5268/</IISUrl><SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile></WebProjectProperties></FlavorProperties></VisualStudio></ProjectExtensions>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>5268</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:5268/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
 </Project>
-

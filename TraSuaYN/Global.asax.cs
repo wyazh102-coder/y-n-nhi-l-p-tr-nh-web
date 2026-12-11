@@ -10,6 +10,21 @@ namespace TraSuaYN
 {
     public class MvcApplication : HttpApplication
     {
+        protected void Application_Error()
+        {
+            if (!(Server.GetLastError()?.GetBaseException() is LocalTeaDatabaseUnavailableException))
+                return;
+
+            Server.ClearError();
+            Response.Clear();
+            Response.StatusCode = 503;
+            Response.TrySkipIisCustomErrors = true;
+            Response.ContentType = "text/plain; charset=utf-8";
+            Response.Write("Tầng Trà chưa mở được cơ sở dữ liệu 2311556923. " +
+                "Kiểm tra SQL Server Express hoặc LocalDB đang chạy và tài khoản Windows có quyền sử dụng database. " +
+                "Xem mục Chạy trên máy chấm trong README.md để cài database bằng SSMS.");
+        }
+
         protected void Application_Start()
         {
             MvcHandler.DisableMvcResponseHeader = true;

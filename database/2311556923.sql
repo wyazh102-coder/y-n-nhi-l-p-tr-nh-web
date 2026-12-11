@@ -20,6 +20,9 @@ DECLARE @present int = (
 IF @present NOT IN (0, 5)
     THROW 50002, N'DB có schema dở dang; không tự động ghi đè.', 1;
 
+IF @present = 0 AND EXISTS (SELECT 1 FROM sys.tables WHERE is_ms_shipped = 0)
+    THROW 50003, N'DB đã có bảng của ứng dụng khác; không tự động tạo bảng Tầng Trà.', 1;
+
 IF @present = 0
 BEGIN TRY
     BEGIN TRANSACTION;
